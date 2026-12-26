@@ -1,0 +1,105 @@
+{
+  "schema": "orbitpay-stellar-testnet-proof-v1",
+  "verifiedAt": "2026-12-26T06:26:30.220Z",
+  "network": {
+    "name": "Stellar Testnet",
+    "passphrase": "Test SDF Network ; September 2015",
+    "horizonUrl": "https://horizon-testnet.stellar.org",
+    "horizonVersion": "30.0.0-b3ff4119cc99ebcc8048334f5ec64e78c16d1666",
+    "sorobanRpcUrl": "https://soroban-testnet.stellar.org",
+    "sorobanLatestLedger": 6448542
+  },
+  "accounts": {
+    "note": "Public Testnet addresses only — no secret seeds are ever written to disk.",
+    "clientPublicKey": "GBQRAN2LCME5XEQRIW2W35GH3PIM64UNYCUR642M4OTDPQYOCXIJBTFE",
+    "clientFinalBalanceXlm": "9974.4864700",
+    "clientExplorerUrl": "https://stellar.expert/explorer/testnet/account/GBQRAN2LCME5XEQRIW2W35GH3PIM64UNYCUR642M4OTDPQYOCXIJBTFE",
+    "agentPublicKey": "GCNI5XFYFCFNXMWUC7QNIMLTTIW47OFPYMS4ZPFJCF2BH6SWG4FNIKRT",
+    "agentFinalBalanceXlm": "10025.5134800",
+    "agentExplorerUrl": "https://stellar.expert/explorer/testnet/account/GCNI5XFYFCFNXMWUC7QNIMLTTIW47OFPYMS4ZPFJCF2BH6SWG4FNIKRT"
+  },
+  "escrowVerification": {
+    "escrowId": "orb_my41db1p_dc6c69",
+    "amountXlm": "25.5",
+    "claimableBalanceId": "00000000d38bb3c9ed2a3ccf637772edea064bcef7678103f4d16ffec0596a3ba0e00885",
+    "deterministicBalanceIdMatch": true,
+    "specHashHex": "d68e7d3082d69d603040e56e417126cb6fd648542e129f015397bb6358765a04",
+    "deliverableProofHashHex": "5d930873da480b939cc8944f021cc14faa043997a35319ebe468557547d93363"
+  },
+  "transactions": {
+    "createEscrow": {
+      "hash": "27cae3b7d320c04f93a13105d1443090c5b76591223d6c7add0e2ac281cef393",
+      "ledger": 6448544,
+      "successful": true,
+      "operationCount": 2,
+      "operations": [
+        {
+          "id": "27696285586841601",
+          "type": "create_claimable_balance",
+          "amount": "25.5000000",
+          "from": "GBQRAN2LCME5XEQRIW2W35GH3PIM64UNYCUR642M4OTDPQYOCXIJBTFE",
+          "to": null,
+          "balanceId": null,
+          "name": null
+        },
+        {
+          "id": "27696285586841602",
+          "type": "manage_data",
+          "amount": null,
+          "from": "GBQRAN2LCME5XEQRIW2W35GH3PIM64UNYCUR642M4OTDPQYOCXIJBTFE",
+          "to": null,
+          "balanceId": null,
+          "name": "orbit:orb_my41db1p_dc6c69"
+        }
+      ],
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/27cae3b7d320c04f93a13105d1443090c5b76591223d6c7add0e2ac281cef393"
+    },
+    "claimEscrow": {
+      "hash": "d65144639526a0e9c46097bde75a5cd75804bf9b9208ff9b4edf4bc8d3584b9a",
+      "ledger": 6448545,
+      "successful": true,
+      "operationCount": 2,
+      "operations": [
+        {
+          "id": "27696289881804801",
+          "type": "claim_claimable_balance",
+          "amount": null,
+          "from": "GCNI5XFYFCFNXMWUC7QNIMLTTIW47OFPYMS4ZPFJCF2BH6SWG4FNIKRT",
+          "to": null,
+          "balanceId": "00000000d38bb3c9ed2a3ccf637772edea064bcef7678103f4d16ffec0596a3ba0e00885",
+          "name": null
+        },
+        {
+          "id": "27696289881804802",
+          "type": "manage_data",
+          "amount": null,
+          "from": "GCNI5XFYFCFNXMWUC7QNIMLTTIW47OFPYMS4ZPFJCF2BH6SWG4FNIKRT",
+          "to": null,
+          "balanceId": null,
+          "name": "proof:orb_my41db1p_dc6c69"
+        }
+      ],
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/d65144639526a0e9c46097bde75a5cd75804bf9b9208ff9b4edf4bc8d3584b9a"
+    },
+    "streamingMicropayment": {
+      "hash": "894ee014e06a8084b480268ad75ecf326cfb5028eea8f16ad0f345104669ae0a",
+      "ledger": 6448546,
+      "successful": true,
+      "amountXlm": "0.0135",
+      "usageProofHashHex": "13998f7559f133bcb421128cbd2a6ed8bbd6f096bc6c59cfd5e1099dac23c1a9",
+      "operationCount": 1,
+      "operations": [
+        {
+          "id": "27696294176792577",
+          "type": "payment",
+          "amount": "0.0135000",
+          "from": "GBQRAN2LCME5XEQRIW2W35GH3PIM64UNYCUR642M4OTDPQYOCXIJBTFE",
+          "to": "GCNI5XFYFCFNXMWUC7QNIMLTTIW47OFPYMS4ZPFJCF2BH6SWG4FNIKRT",
+          "balanceId": null,
+          "name": null
+        }
+      ],
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/894ee014e06a8084b480268ad75ecf326cfb5028eea8f16ad0f345104669ae0a"
+    }
+  }
+}
