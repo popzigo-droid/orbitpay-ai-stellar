@@ -1,0 +1,28 @@
+{
+  "name": "orbitpay-ai-stellar",
+  "version": "1.0.0",
+  "description": "OrbitPay AI — Autonomous AI Agent Milestone Escrow & Streaming Micropayments on Stellar Testnet & Soroban",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test tests/orbitpay.test.mjs",
+    "verify-testnet": "node scripts/live_testnet_verify.mjs",
+    "check": "node --check src/stellar/strkey.mjs && node --check src/stellar/xdr.mjs && node --check src/stellar/txBuilder.mjs && node --check src/stellar/horizonClient.mjs && node --check src/engine/orbitEngine.mjs && node --check src/server.mjs && node --check public/app.js && node --check scripts/live_testnet_verify.mjs && node --check tests/orbitpay.test.mjs"
+  },
+  "keywords": [
+    "stellar",
+    "soroban",
+    "ai-agents",
+    "escrow",
+    "micropayments",
+    "horizon",
+    "claimable-balances",
+    "freighter",
+    "web3",
+    "xlm"
+  ]
+}
