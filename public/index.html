@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OrbitPay AI — Autonomous AI Agent Escrow &amp; Streaming Micropayments on Stellar</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="orbit-logo" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="38" height="38" fill="none">
+            <circle cx="20" cy="20" r="17" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="4 3"/>
+            <ellipse cx="20" cy="20" rx="18" ry="7.5" transform="rotate(-24 20 20)" stroke="#818cf8" stroke-width="1.8"/>
+            <circle cx="20" cy="20" r="5" fill="#38bdf8"/>
+            <circle cx="33" cy="14" r="2.6" fill="#34d399"/>
+          </svg>
+        </div>
+        <div>
+          <h1>OrbitPay AI</h1>
+          <p class="subtitle">Autonomous AI Agent Escrow &amp; Streaming Micropayments on Stellar Testnet + Soroban</p>
+        </div>
+      </div>
+
+      <div class="status-cluster">
+        <span id="badgeHorizon" class="pill pill-muted">Horizon: checking...</span>
+        <span id="badgeSoroban" class="pill pill-muted">Soroban RPC: checking...</span>
+        <span id="badgeFreighter" class="pill pill-muted">Freighter: checking...</span>
+        <button id="btnConnectFreighter" class="btn btn-secondary" type="button">Connect Freighter</button>
+      </div>
+    </header>
+
+    <section class="kpi-grid" aria-label="Protocol Metrics">
+      <article class="kpi-card">
+        <span class="kpi-label">Active Mode</span>
+        <strong id="kpiMode" class="kpi-value">—</strong>
+        <span id="kpiLedger" class="kpi-sub">Ledger —</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Escrowed XLM</span>
+        <strong id="kpiEscrowed" class="kpi-value">0.0 XLM</strong>
+        <span id="kpiEscrowCount" class="kpi-sub">0 contracts</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Released to Agents</span>
+        <strong id="kpiReleased" class="kpi-value">0.0 XLM</strong>
+        <span id="kpiReleasedCount" class="kpi-sub">0 settled</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Streamed Micropayments</span>
+        <strong id="kpiStreamed" class="kpi-value">0.0 XLM</strong>
+        <span id="kpiStreamCount" class="kpi-sub">0 metered calls</span>
+      </article>
+    </section>
+
+    <main class="workspace-grid">
+      <!-- Column 1: Wallets & Quickstart -->
+      <section class="panel">
+        <div class="panel-head">
+          <h2>1. Stellar Testnet Wallets &amp; Friendbot ($0)</h2>
+          <button id="btnQuickDemo" class="btn btn-primary" type="button">1-Click Provision Client + Agent</button>
+        </div>
+        <p class="panel-desc">
+          Generate real Ed25519 Stellar Testnet keypairs in volatile memory and fund each with 10,000 free Testnet XLM via Friendbot.
+        </p>
+
+        <div class="wallet-actions">
+          <button id="btnGenClient" class="btn btn-secondary" type="button">+ New Client Keypair</button>
+          <button id="btnGenAgent" class="btn btn-secondary" type="button">+ New AI Agent Keypair</button>
+          <button id="btnRefreshBalances" class="btn btn-ghost" type="button">Refresh On-Chain Balances</button>
+        </div>
+
+        <div id="walletList" class="stack-list empty-hint">
+          No active Testnet wallets yet. Click <strong>1-Click Provision Client + Agent</strong> to start live on Stellar Testnet.
+        </div>
+      </section>
+
+      <!-- Column 2: Milestone Escrow Creator -->
+      <section class="panel">
+        <div class="panel-head">
+          <h2>2. Create AI Milestone Escrow</h2>
+          <span class="tag">ClaimableBalance + ManageData</span>
+        </div>
+        <p class="panel-desc">
+          Locks XLM into a native Stellar Claimable Balance with time-bounded SLA predicates: AI Agent claims before expiry; Client reclaims automatically after expiry.
+        </p>
+
+        <form id="escrowForm" class="form-grid">
+          <label class="field">
+            <span>Client Wallet (Funder)</span>
+            <select id="escrowClient" required></select>
+          </label>
+          <label class="field">
+            <span>AI Agent Wallet (Beneficiary)</span>
+            <select id="escrowAgent" required></select>
+          </label>
+          <label class="field field-full">
+            <span>AI Task Title</span>
+            <input id="escrowTitle" type="text" value="Security Audit &amp; JSON Schema Synthesis" maxlength="140" required>
+          </label>
+          <label class="field field-full">
+            <span>Milestone Acceptance Spec (hashed via SHA-256 on-chain)</span>
+            <textarea id="escrowSpec" rows="2" required>Deliver verified JSON report with 0 critical issues and deterministic SHA-256 checksum.</textarea>
+          </label>
+          <label class="field">
+            <span>Escrow Amount (XLM)</span>
+            <input id="escrowAmount" type="text" value="15.0" required>
+          </label>
+          <label class="field">
+            <span>SLA Expiry Window (seconds)</span>
+            <input id="escrowTtl" type="number" value="3600" min="60" max="2592000" required>
+          </label>
+          <div class="form-actions field-full">
+            <button id="btnCreateEscrow" class="btn btn-primary" type="submit">Lock Escrow On-Chain (Testnet)</button>
+            <button id="btnFreighterEscrow" class="btn btn-secondary" type="button">Build Unsigned XDR (Freighter)</button>
+          </div>
+        </form>
+
+        <div id="freighterXdrBox" class="code-box hidden"></div>
+      </section>
+
+      <!-- Full Width: Active Escrows Lifecycle -->
+      <section class="panel panel-wide">
+        <div class="panel-head">
+          <h2>3. Active On-Chain Escrows &amp; Deliverable Attestation</h2>
+          <span class="tag">SHA-256 Proof -> ClaimClaimableBalance</span>
+        </div>
+        <div id="escrowList" class="escrow-cards empty-hint">
+          No active escrows yet. Lock a milestone escrow above to inspect live ClaimableBalanceIDs, submit agent deliverable proofs, and claim payouts on Stellar Testnet.
+        </div>
+      </section>
+
+      <!-- Column 1: Streaming AI Micropayments -->
+      <section class="panel">
+        <div class="panel-head">
+          <h2>4. Streaming AI Micropayments</h2>
+          <span class="tag">Per-Token + Tool-Call Metering</span>
+        </div>
+        <p class="panel-desc">
+          Meter autonomous LLM inference &amp; tool calls in real time and settle exact stroops on Stellar (~5s finality, ~0.0001 XLM fee) with cryptographic <code>MEMO_HASH</code> usage receipts.
+        </p>
+
+        <form id="streamForm" class="form-grid">
+          <label class="field">
+            <span>Payer (Client)</span>
+            <select id="streamSender" required></select>
+          </label>
+          <label class="field">
+            <span>Payee (AI Agent)</span>
+            <select id="streamRecipient" required></select>
+          </label>
+          <label class="field">
+            <span>Prompt Tokens</span>
+            <input id="streamPromptTokens" type="number" value="2400" min="0" step="100">
+          </label>
+          <label class="field">
+            <span>Completion Tokens</span>
+            <input id="streamCompletionTokens" type="number" value="1600" min="0" step="100">
+          </label>
+          <label class="field">
+            <span>Tool Calls</span>
+            <input id="streamToolCalls" type="number" value="3" min="0" step="1">
+          </label>
+          <div class="field quote-box">
+            <span>Metered Settlement Quote</span>
+            <strong id="streamQuoteValue">0.0105 XLM</strong>
+            <small id="streamQuoteStroops">105,000 stroops</small>
+          </div>
+          <div class="form-actions field-full">
+            <button id="btnSendStream" class="btn btn-primary" type="submit">Settle Streaming Micropayment</button>
+          </div>
+        </form>
+
+        <div id="streamHistory" class="stack-list empty-hint">
+          No streaming micropayments settled in this session yet.
+        </div>
+      </section>
+
+      <!-- Column 2: Live Horizon Verifier + Verified Proofs + Soroban Inspector -->
+      <section class="panel">
+        <div class="panel-head">
+          <h2>5. On-Chain Horizon Verifier &amp; Soroban Contract</h2>
+          <button id="btnViewContract" class="btn btn-ghost" type="button">Inspect Soroban Rust Contract</button>
+        </div>
+
+        <form id="verifyTxForm" class="inline-form">
+          <input id="verifyTxHash" type="text" placeholder="Enter 64-char Stellar Testnet transaction hash..." spellcheck="false">
+          <button class="btn btn-secondary" type="submit">Verify on Horizon</button>
+        </form>
+
+        <div id="verifyResult" class="code-box hidden"></div>
+
+        <div class="sub-block">
+          <h3>Pre-Verified Stellar Testnet Proof Bundle</h3>
+          <div id="liveProofBox" class="stack-list empty-hint">Loading verified Testnet proof artifact...</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Toast / Activity Log -->
+    <section class="panel panel-log">
+      <div class="panel-head">
+        <h2>Live Execution Telemetry</h2>
+        <button id="btnClearLog" class="btn btn-ghost" type="button">Clear</button>
+      </div>
+      <div id="activityLog" class="log-stream"></div>
+    </section>
+  </div>
+
+  <!-- Soroban Contract Modal -->
+  <div id="contractModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="contractModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="contractModalTitle">contracts/orbit_escrow/src/lib.rs (Soroban SDK v22)</h3>
+        <button id="btnCloseModal" class="btn btn-ghost" type="button">Close</button>
+      </div>
+      <pre id="contractSourceCode" class="contract-pre">Loading Soroban contract...</pre>
+    </div>
+  </div>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
